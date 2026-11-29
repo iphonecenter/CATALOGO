@@ -989,7 +989,7 @@
           titulo: '3 cuotas',
           sub: 'Con tarjeta de crédito',
           monto: '$' + formatearPesos(info.c3),
-          total: 'Total $' + formatearPesos(info.c3 * 3),
+          total: '',
           waValor: '3 cuotas de $' + formatearPesos(info.c3),
           checked: false
         });
@@ -1001,7 +1001,7 @@
           titulo: '6 cuotas',
           sub: 'Con tarjeta de crédito',
           monto: '$' + formatearPesos(info.c6),
-          total: 'Total $' + formatearPesos(info.c6 * 6),
+          total: '',
           waValor: '6 cuotas de $' + formatearPesos(info.c6),
           checked: false
         });
@@ -1013,7 +1013,7 @@
           titulo: '12 cuotas',
           sub: 'Con tarjeta de crédito',
           monto: '$' + formatearPesos(info.c12),
-          total: 'Total $' + formatearPesos(info.c12 * 12),
+          total: '',
           waValor: '12 cuotas de $' + formatearPesos(info.c12),
           checked: false
         });
@@ -1170,16 +1170,18 @@
       var radio = document.querySelector('input[name="pago-detalle"]:checked');
       var opcionPago = radio ? radio.value : "No especificada";
 
-      var detalles = [];
-      detalles.push(info.condicion);
+      var detalles = [info.condicion.toUpperCase()];
       if (!info.esSellado && info.batTexto) {
-        detalles.push("Batería: " + info.batTexto);
+        detalles.push("BATERÍA: " + String(info.batTexto).toUpperCase());
       }
 
       var detallesStr = detalles.length ? " (" + detalles.join(" | ") + ")" : "";
+      var modeloLinea = (info.tituloCompleto + detallesStr).toUpperCase();
+
       var mensaje =
-        "Hola! Quisiera consultar por el " + info.tituloCompleto + detallesStr + ".\n" +
-        "Medio de pago seleccionado: " + opcionPago;
+        "Hola! Quisiera consultar por\n" +
+        modeloLinea + "\n" +
+        "MEDIO DE PAGO: " + opcionPago;
 
       var url = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
       window.open(url, "_blank");
