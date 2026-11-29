@@ -1170,16 +1170,18 @@
       var radio = document.querySelector('input[name="pago-detalle"]:checked');
       var opcionPago = radio ? radio.value : "No especificada";
 
-      var detalles = [];
-      detalles.push(info.condicion);
+      var detalles = [info.condicion.toUpperCase()];
       if (!info.esSellado && info.batTexto) {
-        detalles.push("Batería: " + info.batTexto);
+        detalles.push("BATERÍA: " + String(info.batTexto).toUpperCase());
       }
 
       var detallesStr = detalles.length ? " (" + detalles.join(" | ") + ")" : "";
+      var modeloLinea = (info.tituloCompleto + detallesStr).toUpperCase();
+
       var mensaje =
-        "Hola! Quisiera consultar por el " + info.tituloCompleto + detallesStr + ".\n" +
-        "Medio de pago seleccionado: " + opcionPago;
+        "Hola! Quisiera consultar por\n" +
+        modeloLinea + "\n" +
+        "MEDIO DE PAGO: " + opcionPago;
 
       var url = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
       window.open(url, "_blank");
