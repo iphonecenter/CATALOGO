@@ -1,369 +1,1189 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><!-- Etiquetas Open Graph para vista previa en Instagram / WhatsApp -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="iPhone Center - Catálogo de Productos">
-<meta property="og:description" content="Los últimos modelos de iPhone con garantía. Mirá nuestros precios y cuotas actualizadas.">
-<meta property="og:image" content="https://iphonecenter.github.io/CATALOGO/portada.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://iphonecenter.github.io/CATALOGO/">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo de Productos</title>
-<style>
+<head>
+  <!-- Etiquetas Open Graph para vista previa en Instagram / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shop Center - Catálogo de Productos">
+  <meta property="og:description" content="Los últimos modelos de iPhone con garantía. Mirá nuestros precios y cuotas actualizadas.">
+  <meta property="og:image" content="https://iphonecenter.github.io/CATALOGO/portada.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://iphonecenter.github.io/CATALOGO/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Shop Center - Catálogo</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card-bg: #ffffff;
+      --text-main: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-muted: #86868b;
+      --blue: #0071e3;
+      --blue-hover: #0077ed;
+      --blue-soft: #eff6ff;
+      --border: #e5e5ea;
+      --border-light: rgba(0, 0, 0, 0.06);
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+    }
+
     * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        background-color: #f5f5f7;
-        color: #1d1d1f;
-        padding: 10px 8px;
-        -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.35;
     }
 
-    /* CONFIGURACIÓN PARA PC Y PANTALLAS GRANDES */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 245, 247, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 2px;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .brand-btn:hover {
+      opacity: 0.75;
+    }
+
+    .brand-btn:active {
+      transform: scale(0.98);
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--blue);
+    }
+
+    .catalog-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 12px 32px;
+    }
+
     #productos {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 12px;
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .estado-carga {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
     }
 
     .card {
-        background: #ffffff;
-        border-radius: 14px;
-        padding: 12px 8px;
-        text-align: center;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        border: 1px solid rgba(0, 0, 0, 0.04);
-        overflow: hidden;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .img-container {
-        height: 110px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 6px;
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
     }
 
-    .card img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
+    .card:active {
+      transform: scale(0.985);
     }
 
-    .card h2 {
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: -0.2px;
-        color: #1d1d1f;
-        margin-bottom: 2px;
-        text-transform: uppercase;
-        line-height: 1.2;
+    .card-img-wrap {
+      height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
     }
 
-    .detalles {
-        color: #86868b;
-        font-size: 10px;
-        font-weight: 400;
-        margin-bottom: 6px;
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
-    .precio-destacado {
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: -0.3px;
-        color: #1d1d1f;
-        margin-bottom: 8px;
+    .card-body {
+      text-align: left;
     }
 
-    .opciones-pago-container {
-        margin-bottom: 8px;
-        text-align: left;
-        width: 100%;
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: -0.2px;
+      margin-bottom: 6px;
+      line-height: 1.25;
     }
 
-    .opciones-titulo {
-        font-size: 8px;
-        font-weight: 600;
-        color: #86868b;
-        letter-spacing: 0.2px;
-        margin-bottom: 6px;
-        text-align: center;
-        text-transform: uppercase;
+    .card-price-usd {
+      margin-bottom: 2px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      flex-wrap: wrap;
     }
 
-    .opciones-list {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        width: 100%;
+    .card-price-usd strong {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.4px;
     }
 
-    /* OPCIONES DE PAGO CON FLEXBOX (Alineado a los extremos) */
-    .pago-option {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background-color: #fbfbfd;
-        border: 1px solid #e5e5ea;
-        border-radius: 8px;
-        padding: 6px 8px;
-        font-size: 9px;
-        font-weight: 500;
-        color: #1d1d1f;
-        cursor: pointer;
-        width: 100%;
-        box-sizing: border-box;
+    .card-price-ars {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
     }
 
-    .pago-option-left {
-        display: flex;
-        align-items: center;
-        gap: 4px;
+    .card-cuotas {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
     }
 
-    .pago-option input[type="radio"] {
-        accent-color: #0071e3;
-        width: 12px;
-        height: 12px;
-        flex-shrink: 0;
-        cursor: pointer;
-        margin: 0;
+    .card-cuotas span {
+      color: var(--blue);
+      font-weight: 600;
     }
 
-    .pago-option span {
-        white-space: nowrap;
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #f2f2f7;
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
-    .precio-valor {
-        font-weight: 600;
-        white-space: nowrap;
+    .card-condicion {
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
-    /* Estilo seleccionado con Azul Apple */
-    .pago-option:has(input:checked) {
-        background-color: #e8f2ff;
-        border-color: #0071e3;
-        color: #0071e3;
-        font-weight: 600;
+    .card-bateria {
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
-    /* Botón Principal Azul */
-    .btn-apple {
-        display: block;
-        background-color: #0071e3;
-        color: #ffffff;
-        padding: 8px 4px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 10px;
-        letter-spacing: -0.1px;
-        text-align: center;
-        width: 100%;
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #ffffff;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
-    .btn-apple:hover {
-        background-color: #0077ed;
+    .detail-overlay.active {
+      display: flex;
     }
 
-    .btn-apple:active {
-        transform: scale(0.97);
+    .detail-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    /* AJUSTE PARA CELULARES (2 columnas) */
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--blue);
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+
+    .detail-header-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 55%;
+    }
+
+    .btn-share {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .detail-content {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 104px;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .detail-gallery {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+      position: sticky;
+      top: 68px;
+    }
+
+    .detail-gallery img {
+      max-width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+    }
+
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .badge-estado {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f2f2f7;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .badge-estado.sellado {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .detail-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .detail-price-main {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .detail-price-main .amount {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: var(--text-main);
+    }
+
+    .detail-price-main .currency {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .detail-subprices {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .detail-subprices strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .detail-section {
+      margin-bottom: 16px;
+    }
+
+    .detail-section-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .detail-section-label strong {
+      color: var(--text-main);
+    }
+
+    .estado-pill-box {
+      display: inline-flex;
+      flex-direction: column;
+      border: 1.5px solid var(--text-main);
+      border-radius: 12px;
+      padding: 8px 14px;
+      background: #ffffff;
+    }
+
+    .estado-pill-box span:first-child {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .estado-pill-box span:last-child {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .battery-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .battery-icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--green);
+    }
+
+    .payment-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-top: 4px;
+    }
+
+    .payment-card-header {
+      padding: 12px 14px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .payment-card-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .payment-hint {
+      font-size: 11.5px;
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    .payment-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .payment-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-bottom: 1px solid #f0f0f5;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .payment-row:last-child {
+      border-bottom: none;
+    }
+
+    .payment-row:hover {
+      background: #fafafa;
+    }
+
+    .payment-row.selected {
+      background: var(--blue-soft);
+    }
+
+    .payment-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .payment-row input[type="radio"] {
+      accent-color: var(--blue);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .payment-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .payment-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .payment-row-right {
+      text-align: right;
+    }
+
+    .payment-amount {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .payment-row.selected .payment-amount,
+    .payment-row.selected .payment-label {
+      color: var(--blue);
+    }
+
+    .payment-total {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .payment-footnote {
+      padding: 10px 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: #fafafa;
+      border-top: 1px solid #f0f0f5;
+    }
+
+    .detail-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 110;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .detail-sticky-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-summary {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sticky-summary-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sticky-summary-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .btn-ws-main {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+
+    .btn-ws-main:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-ws-main:active {
+      transform: scale(0.98);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(29, 29, 31, 0.92);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (max-width: 767px) {
-        #productos {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 8px;
-        }
+      .catalog-container {
+        padding: 10px 8px 28px;
+      }
+
+      #productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .card {
+        border-radius: 15px;
+        padding: 12px 10px 10px;
+      }
+
+      .card-img-wrap {
+        height: 125px;
+        margin-bottom: 10px;
+      }
+
+      .card-title {
+        font-size: 13px;
+      }
+
+      .card-price-usd strong {
+        font-size: 17px;
+      }
+
+      .card-price-ars,
+      .card-cuotas {
+        font-size: 11px;
+      }
+
+      .detail-content {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 12px 14px 100px;
+      }
+
+      .detail-gallery {
+        position: static;
+        min-height: 230px;
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .detail-gallery img {
+        max-height: 210px;
+      }
+
+      .detail-title {
+        font-size: 22px;
+      }
+
+      .detail-price-main .amount {
+        font-size: 30px;
+      }
+
+      .btn-ws-main {
+        flex: 1;
+        text-align: center;
+        padding: 13px 14px;
+        font-size: 14.5px;
+      }
     }
-</style>
+  </style>
 </head>
 <body>
 
-<div id="productos">Cargando catálogo...</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="btnInicio" title="Ver todos los modelos">Shop Center</button>
+      <div class="search-box">
+        <input type="search" id="buscador" placeholder="Buscar modelo (ej. 15 Pro, 13)..." autocomplete="off">
+      </div>
+    </div>
+  </header>
 
-<script>
-    var NUMERO_WHATSAPP = "3795001299"; // Reemplazá por tu número real
+  <main class="catalog-container">
+    <div id="productos">
+      <div class="estado-carga">Cargando catálogo...</div>
+    </div>
+  </main>
 
-    window.addEventListener("DOMContentLoaded", function() {
-        // 1. Mostrar caché primero si existe
-        var datosGuardados = localStorage.getItem("catalogo_cache");
-        if (datosGuardados) {
-            try {
-                mostrarProductos(JSON.parse(datosGuardados));
-            } catch (e) {
-                console.error("Error al leer caché:", e);
-            }
+  <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+    <div class="detail-header">
+      <button type="button" class="btn-back" id="btnVolver">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        Volver
+      </button>
+      <div class="detail-header-title" id="detailHeaderTitle"></div>
+      <button type="button" class="btn-share" id="btnCompartir" title="Compartir">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+      </button>
+    </div>
+
+    <div class="detail-content" id="detailBody"></div>
+
+    <div class="detail-sticky-bar">
+      <div class="detail-sticky-inner">
+        <div class="sticky-summary">
+          <span class="sticky-summary-label" id="stickyLabel">Contado USD</span>
+          <span class="sticky-summary-price" id="stickyPrice">u$s 0</span>
+        </div>
+        <button type="button" class="btn-ws-main" id="btnConsultarWs">Consultar por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Enlace copiado</div>
+
+  <script>
+    var NUMERO_WHATSAPP = "3795001299";
+    var listaProductos = [];
+    var productoActual = null;
+
+    function formatearPesos(valor) {
+      return Number(Math.round(valor || 0)).toLocaleString('es-AR');
+    }
+
+    function formatearUsd(valor) {
+      return Number(Math.round(valor || 0)).toLocaleString('es-AR');
+    }
+
+    function obtenerInfoProducto(p) {
+      var capRaw = String(p.capacidad || '').trim();
+      var batRaw = p.bateria;
+      var capUpper = capRaw.toUpperCase();
+      var batUpper = String(batRaw || '').toUpperCase().trim();
+
+      var esSellado = (capUpper === 'SELLADO' || batUpper === 'SELLADO');
+      var condicion = esSellado ? 'Sellado' : 'Usado';
+
+      var batTexto = '';
+      if (!esSellado && batRaw !== '' && batRaw !== null && batRaw !== undefined) {
+        if (typeof batRaw === 'number' && batRaw <= 1) {
+          batTexto = Math.round(batRaw * 100) + '%';
+        } else {
+          batTexto = String(batRaw).trim();
         }
+      }
 
-        // 2. Fetch al JSON estático publicado en GitHub Pages
-        fetch('./productos.json?v=' + new Date().getTime())
-            .then(function(response) {
-                if (!response.ok) throw new Error("Error al obtener productos.json");
-                return response.json();
-            })
-            .then(function(data) {
-                localStorage.setItem("catalogo_cache", JSON.stringify(data));
-                mostrarProductos(data);
-            })
-            .catch(function(err) {
-                console.error("Error al obtener catálogo:", err);
-                if (!datosGuardados) {
-                    var contenedor = document.getElementById("productos");
-                    if (contenedor) contenedor.innerText = "Error al cargar el catálogo.";
-                }
-            });
-    });
+      var capacidadTexto = (capUpper && capUpper !== 'SELLADO') ? capRaw : '';
+      var tituloCompleto = String(p.modelo || '').trim() + (capacidadTexto ? ' ' + capacidadTexto : '');
 
-    function mostrarProductos(productos) {
-        var contenedor = document.getElementById("productos");
-        if (!contenedor) return;
+      var precioUsd = Number(p.precioDolar || 0);
+      var precioPesos = Number(p.precio || 0);
+      var precioTransferencia = Math.round(precioPesos * 1.04);
+      var c3 = Number(p.cuotas3 || 0);
+      var c6 = Number(p.cuotas6 || 0);
+      var c12 = Number(p.cuotas12 || 0);
 
-        contenedor.innerHTML = "";
+      return {
+        tituloCompleto: tituloCompleto,
+        capacidadTexto: capacidadTexto,
+        esSellado: esSellado,
+        condicion: condicion,
+        batTexto: batTexto,
+        precioUsd: precioUsd,
+        precioPesos: precioPesos,
+        precioTransferencia: precioTransferencia,
+        c3: c3,
+        c6: c6,
+        c12: c12,
+        foto: p.foto || ''
+      };
+    }
 
-        productos.forEach(function(p, index) {
-            var precioEfectivo = Number(Math.round(p.precio || 0)).toLocaleString('es-AR');
-            var c3 = Number(Math.round(p.cuotas3 || 0)).toLocaleString('es-AR');
-            var c6 = Number(Math.round(p.cuotas6 || 0)).toLocaleString('es-AR');
-            var c12 = Number(Math.round(p.cuotas12 || 0)).toLocaleString('es-AR');
-            var precioUsd = p.precioDolar || 0;
+    function iniciarCatalogo() {
+      var datosGuardados = localStorage.getItem("catalogo_cache");
+      if (datosGuardados) {
+        try {
+          var parsed = JSON.parse(datosGuardados);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            listaProductos = parsed;
+            renderizarCatalogo(listaProductos);
+            verificarHashProducto();
+          }
+        } catch (e) {
+          console.error("Error al leer caché:", e);
+        }
+      }
 
-            var batTexto = '';
-            if (typeof p.bateria === 'number' && p.bateria <= 1) {
-                batTexto = Math.round(p.bateria * 100) + '%';
-            } else {
-                batTexto = p.bateria || '';
-            }
-
-            var capUpper = String(p.capacidad || '').toUpperCase().trim();
-            var batUpper = String(p.bateria || '').toUpperCase().trim();
-
-            var textoDetalles = '';
-            if (capUpper === 'SELLADO' || batUpper === 'SELLADO' || !p.bateria || p.bateria === '') {
-                textoDetalles = p.capacidad;
-            } else {
-                textoDetalles = p.capacidad + ' | Batería: ' + batTexto;
-            }
-
-            var html = '<div class="card" id="card-' + index + '">' +
-                '<div>' +
-                    '<div class="img-container">' +
-                        '<img src="' + p.foto + '" alt="' + p.modelo + '">' +
-                    '</div>' +
-                    '<h2>' + p.modelo + '</h2>' +
-                    '<p class="detalles">' + textoDetalles + '</p>' +
-                    '<h3 class="precio-destacado">USD ' + precioUsd + '</h3>' +
-                '</div>' +
-
-                '<div class="opciones-pago-container">' +
-                    '<p class="opciones-titulo">SELECCIONAR MEDIO DE PAGO:</p>' +
-                    '<div class="opciones-list">' +
-                        
-                        /* 1. Contado USD */
-                        '<label class="pago-option">' +
-                            '<div class="pago-option-left">' +
-                                '<input type="radio" name="pago-' + index + '" value="Contado USD ' + precioUsd + '" checked>' +
-                                '<span>Contado USD</span>' +
-                            '</div>' +
-                            '<span class="precio-valor">USD ' + precioUsd + '</span>' +
-                        '</label>' +
-
-                        /* 2. Contado PESOS (Separado para Flexbox) */
-                        '<label class="pago-option">' +
-                            '<div class="pago-option-left">' +
-                                '<input type="radio" name="pago-' + index + '" value="Contado PESOS ($' + precioEfectivo + ')">' +
-                                '<span>Contado PESOS</span>' +
-                            '</div>' +
-                            '<span class="precio-valor">$' + precioEfectivo + '</span>' +
-                        '</label>' +
-
-                        /* 3. Cuotas 3 */
-                        '<label class="pago-option">' +
-                            '<div class="pago-option-left">' +
-                                '<input type="radio" name="pago-' + index + '" value="3 cuotas de $' + c3 + '">' +
-                                '<span>3 cuotas</span>' +
-                            '</div>' +
-                            '<span class="precio-valor">$' + c3 + '</span>' +
-                        '</label>' +
-
-                        /* 4. Cuotas 6 */
-                        '<label class="pago-option">' +
-                            '<div class="pago-option-left">' +
-                                '<input type="radio" name="pago-' + index + '" value="6 cuotas de $' + c6 + '">' +
-                                '<span>6 cuotas</span>' +
-                            '</div>' +
-                            '<span class="precio-valor">$' + c6 + '</span>' +
-                        '</label>' +
-
-                        /* 5. Cuotas 12 */
-                        '<label class="pago-option">' +
-                            '<div class="pago-option-left">' +
-                                '<input type="radio" name="pago-' + index + '" value="12 cuotas de $' + c12 + '">' +
-                                '<span>12 cuotas</span>' +
-                            '</div>' +
-                            '<span class="precio-valor">$' + c12 + '</span>' +
-                        '</label>' +
-
-                    '</div>' +
-                '</div>' +
-
-                '<a id="btn-ws-' + index + '" class="btn-apple" href="https://wa.me/' + NUMERO_WHATSAPP + '" target="_blank">' +
-                    'Consultar por WhatsApp' +
-                '</a>' +
-            '</div>';
-
-            contenedor.innerHTML += html;
-        });
-
-        // Eventos para actualizar enlace de WhatsApp
-        productos.forEach(function(p, index) {
-            var btn = document.getElementById("btn-ws-" + index);
-            if (btn) {
-                btn.addEventListener("click", function(e) {
-                    e.preventDefault();
-                    var seleccion = document.querySelector('input[name="pago-' + index + '"]:checked');
-                    var opcionPago = seleccion ? seleccion.value : 'No especificada';
-                    
-                    var batTexto = '';
-                    if (typeof p.bateria === 'number' && p.bateria <= 1) {
-                        batTexto = Math.round(p.bateria * 100) + '%';
-                    } else {
-                        batTexto = p.bateria || '';
-                    }
-
-                    var capUpper = String(p.capacidad || '').toUpperCase().trim();
-                    var batUpper = String(p.bateria || '').toUpperCase().trim();
-                    var textoDetalles = '';
-                    if (capUpper === 'SELLADO' || batUpper === 'SELLADO' || !p.bateria || p.bateria === '') {
-                        textoDetalles = p.capacidad;
-                    } else {
-                        textoDetalles = p.capacidad + ' | Batería: ' + batTexto;
-                    }
-
-                    var detallesMensaje = textoDetalles ? " (" + textoDetalles + ")" : "";
-                    var mensaje = "Hola! Quisiera consultar por el " + p.modelo + detallesMensaje + ".\nMedio de pago seleccionado: " + opcionPago;
-                    var url = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
-                    window.open(url, '_blank');
-                });
-            }
+      fetch('./productos.json?v=' + new Date().getTime())
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status + " al obtener productos.json");
+          return response.json();
+        })
+        .then(function (data) {
+          if (!Array.isArray(data)) throw new Error("El JSON no es un array");
+          listaProductos = data;
+          localStorage.setItem("catalogo_cache", JSON.stringify(data));
+          var termino = document.getElementById("buscador").value;
+          filtrarProductos(termino);
+          verificarHashProducto();
+        })
+        .catch(function (err) {
+          console.error("Error al obtener catálogo:", err);
+          if (!listaProductos || listaProductos.length === 0) {
+            document.getElementById("productos").innerHTML =
+              '<div class="estado-carga">No se pudo cargar el catálogo. Revisá productos.json o la consola.</div>';
+          }
         });
     }
-</script>
-</body>
-</html>
+
+    window.addEventListener("DOMContentLoaded", function () {
+      iniciarCatalogo();
+
+      document.getElementById("buscador").addEventListener("input", function (e) {
+        filtrarProductos(e.target.value);
+      });
+
+      document.getElementById("btnInicio").addEventListener("click", volverATodosLosModelos);
+      document.getElementById("btnVolver").addEventListener("click", cerrarDetalle);
+      document.getElementById("btnCompartir").addEventListener("click", compartirProducto);
+      document.getElementById("btnConsultarWs").addEventListener("click", abrirWhatsApp);
+
+      window.addEventListener("popstate", function () {
+        var overlay = document.getElementById("detailOverlay");
+        if (overlay.classList.contains("active") && !window.location.hash.startsWith("#item-")) {
+          ocultarModalSinHistorial();
+        }
+      });
+    });
+
+    function volverATodosLosModelos() {
+      var buscador = document.getElementById("buscador");
+      if (buscador) {
+        buscador.value = "";
+      }
+
+      if (document.getElementById("detailOverlay").classList.contains("active")) {
+        ocultarModalSinHistorial();
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      }
+
+      renderizarCatalogo(listaProductos);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filtrarProductos(texto) {
+      var q = String(texto || '').toLowerCase().trim();
+      if (!q) {
+        renderizarCatalogo(listaProductos);
+        return;
+      }
+      var filtrados = listaProductos.filter(function (p) {
+        var info = obtenerInfoProducto(p);
+        var textoBusqueda = (info.tituloCompleto + ' ' + info.condicion).toLowerCase();
+        return textoBusqueda.indexOf(q) !== -1;
+      });
+      renderizarCatalogo(filtrados);
+    }
+
+    function renderizarCatalogo(productos) {
+      var contenedor = document.getElementById("productos");
+      if (!contenedor) return;
+
+      if (!productos || productos.length === 0) {
+        contenedor.innerHTML = '<div class="estado-carga">No se encontraron equipos.</div>';
+        return;
+      }
+
+      var html = '';
+      productos.forEach(function (p) {
+        var idxReal = listaProductos.indexOf(p);
+        var info = obtenerInfoProducto(p);
+
+        html +=
+          '<article class="card" onclick="abrirDetalle(' + idxReal + ')">' +
+            '<div class="card-img-wrap">' +
+              '<img src="' + info.foto + '" alt="' + info.tituloCompleto + '" loading="lazy">' +
+            '</div>' +
+            '<div class="card-body">' +
+              '<h2 class="card-title">' + info.tituloCompleto + '</h2>' +
+              '<div class="card-price-usd"><strong>u$s ' + formatearUsd(info.precioUsd) + '</strong></div>' +
+              '<div class="card-price-ars">$' + formatearPesos(info.precioPesos) + ' en pesos</div>' +
+              (info.c12 > 0
+                ? '<div class="card-cuotas"><span>12 cuotas</span> de $' + formatearPesos(info.c12) + '</div>'
+                : '') +
+              '<div class="card-footer">' +
+                '<span class="card-condicion">' + info.condicion + '</span>' +
+                (!info.esSellado && info.batTexto
+                  ? '<span class="card-bateria">Bat. ' + info.batTexto + '</span>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      });
+
+      contenedor.innerHTML = html;
+    }
+
+    function abrirDetalle(index) {
+      var p = listaProductos[index];
+      if (!p) return;
+
+      productoActual = { index: index, raw: p, info: obtenerInfoProducto(p) };
+      var info = productoActual.info;
+
+      document.getElementById("detailHeaderTitle").textContent = info.tituloCompleto;
+
+      var opcionesPago = [
+        {
+          id: 'usd',
+          titulo: 'Contado USD',
+          sub: 'Pago en dólares billete',
+          monto: 'u$s ' + formatearUsd(info.precioUsd),
+          total: '',
+          waValor: 'Contado USD (u$s ' + formatearUsd(info.precioUsd) + ')',
+          checked: true
+        },
+        {
+          id: 'pesos',
+          titulo: 'Contado en pesos',
+          sub: 'Efectivo en pesos argentinos',
+          monto: '$' + formatearPesos(info.precioPesos),
+          total: '',
+          waValor: 'Contado en pesos ($' + formatearPesos(info.precioPesos) + ')',
+          checked: false
+        },
+        {
+          id: 'transf',
+          titulo: 'Transferencia',
+          sub: 'Incluye 4% de recargo',
+          monto: '$' + formatearPesos(info.precioTransferencia),
+          total: '',
+          waValor: 'Transferencia ($' + formatearPesos(info.precioTransferencia) + ')',
+          checked: false
+        }
+      ];
+
+      if (info.c3 > 0) {
+        opcionesPago.push({
+          id: 'c3',
+          titulo: '3 cuotas',
+          sub: 'Con tarjeta de crédito',
+          monto: '$' + formatearPesos(info.c3),
+          total: 'Total $' + formatearPesos(info.c3 * 3),
+          waValor: '3 cuotas de $' + formatearPesos(info.c3),
+          checked: false
+        });
+      }
+
+      if (info.c6 > 0) {
+        opcionesPago.push({
+          id: 'c6',
+          titulo: '6 cuotas',
+          sub: 'Con tarjeta de crédito',
+          monto: '$' + formatearPesos(info.c6),
+          total: 'Total $' + formatearPesos(info.c6 * 6),
+          waValor: '6 cuotas de $' + formatearPesos(info.c6),
+          checked: false
+        });
+      }
+
+      if (info.c12 > 0) {
+        opcionesPago.push({
+          id: 'c12',
+          titulo: '12 cuotas',
+          sub: 'Con tarjeta de crédito',
+          monto: '$' + formatearPesos(info.c12),
+          total: 'Total $' + formatearPesos(info.c12 * 12),
+          waValor: '12 cuotas de $' + formatearPesos(info.c12),
+          checked: false
+        });
+      }
+
+      var filasPagoHtml = opcionesPago.map(function (op) {
+        return (
+          '<label class="payment-row' + (op.checked ? ' selected' : '') + '" data-label="' + op.titulo + '" data-monto="' + op.monto + '">' +
+            '<div class="payment-row-left">' +
+              '<input type="radio" name="pago-detalle" value="' + op.waValor + '"' + (op.checked ? ' checked' : '') + '>' +
+              '<div>' +
+                '<span class="payment-label">' + op.titulo + '</span>' +
+                '<span class="payment-sub">' + op.sub + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="payment-row-right">' +
+              '<span class="payment-amount">' + op.monto + '</span>' +
+              (op.total ? '<span class="payment-total">' + op.total + '</span>' : '') +
+            '</div>' +
+          '</label>'
+        );
+      }).join('');
+
+      var bloqueBateriaHtml = (!info.esSellado && info.batTexto)
+        ? '<div class="detail-section">' +
+            '<div class="battery-row">' +
+              '<span class="battery-icon">' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line><rect x="5" y="10" width="10" height="4" fill="currentColor" stroke="none"></rect></svg>' +
+              '</span>' +
+              '<span>Batería <strong>' + info.batTexto + '</strong></span>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      var detailHtml =
+        '<div class="detail-gallery">' +
+          '<img src="' + info.foto + '" alt="' + info.tituloCompleto + '">' +
+        '</div>' +
+        '<div class="detail-info">' +
+          '<span class="badge-estado' + (info.esSellado ? ' sellado' : '') + '">' + info.condicion + '</span>' +
+          '<h1 class="detail-title">' + info.tituloCompleto + '</h1>' +
+          '<div class="detail-price-main">' +
+            '<span class="amount">u$s ' + formatearUsd(info.precioUsd) + '</span>' +
+            '<span class="currency">USD</span>' +
+          '</div>' +
+          '<div class="detail-subprices">' +
+            '<strong>$' + formatearPesos(info.precioPesos) + '</strong> en pesos · ' +
+            '<strong>$' + formatearPesos(info.precioTransferencia) + '</strong> por transferencia (+4%)' +
+          '</div>' +
+          '<div class="detail-section">' +
+            '<div class="detail-section-label">Estado <strong>' + info.condicion + '</strong></div>' +
+            '<div class="estado-pill-box">' +
+              '<span>' + info.condicion + '</span>' +
+              '<span>u$s ' + formatearUsd(info.precioUsd) + '</span>' +
+            '</div>' +
+          '</div>' +
+          bloqueBateriaHtml +
+          '<div class="payment-card">' +
+            '<div class="payment-card-header">' +
+              '<span class="payment-card-title">Medios de pago y cuotas</span>' +
+              '<span class="payment-hint">Tocá una opción para consultar</span>' +
+            '</div>' +
+            '<div class="payment-list" id="paymentList">' +
+              filasPagoHtml +
+            '</div>' +
+            '<div class="payment-footnote">Valores en cuotas sujetos a la promoción vigente de cada tarjeta.</div>' +
+          '</div>' +
+        '</div>';
+
+      var detailBody = document.getElementById("detailBody");
+      detailBody.innerHTML = detailHtml;
+
+      actualizarResumenPago();
+      var rows = detailBody.querySelectorAll(".payment-row");
+      rows.forEach(function (row) {
+        row.addEventListener("click", function () {
+          rows.forEach(function (r) { r.classList.remove("selected"); });
+          row.classList.add("selected");
+          var radio = row.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+          actualizarResumenPago();
+        });
+      });
+
+      var overlay = document.getElementById("detailOverlay");
+      overlay.scrollTop = 0;
+      overlay.classList.add("active");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+
+      if (window.location.hash !== "#item-" + index) {
+        history.pushState({ item: index }, "", "#item-" + index);
+      }
+    }
+
+    function actualizarResumenPago() {
+      var seleccionada = document.querySelector('#paymentList .payment-row.selected');
+      if (!seleccionada) return;
+      document.getElementById("stickyLabel").textContent = seleccionada.getAttribute("data-label") || "";
+      document.getElementById("stickyPrice").textContent = seleccionada.getAttribute("data-monto") || "";
+    }
+
+    function cerrarDetalle() {
+      if (window.location.hash.startsWith("#item-")) {
+        history.back();
+      } else {
+        ocultarModalSinHistorial();
+      }
+    }
+
+    function ocultarModalSinHistorial() {
+      var overlay = document.getElementById("detailOverlay");
+      overlay.classList.remove("active");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      productoActual = null;
+    }
+
+    function verificarHashProducto() {
+      var hash = window.location.hash;
+      if (hash && hash.startsWith("#item-")) {
+        var idx = parseInt(hash.replace("#item-", ""), 10);
+        if (!isNaN(idx) && listaProductos[idx]) {
+          abrirDetalle(idx);
+        }
+      }
+    }
+
+    function compartirProducto() {
+      if (!productoActual) return;
+      var url = window.location.href;
+      var titulo = productoActual.info.tituloCompleto;
+      if (navigator.share) {
+        navigator.share({ title: titulo, url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+          mostrarToast("Enlace copiado");
+        });
+      }
+    }
+
+    function mostrarToast(texto) {
+      var toast = document.getElementById("toast");
+      toast.textContent = texto;
+      toast.classList.add("show");
+      setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function abrirWhatsApp() {
+      if (!productoActual) return;
+      var info = productoActual.info;
+      var radio = document.querySelector('input[name="pago-detalle"]:checked');
+      var opcionPago = radio ? radio.value : "No especificada";
+
+      var detalles = [];
+      detalles.push(info.condicion);
+      if (!info.esSellado && info.batTexto) {
+        detalles.push("Batería: " + info.batTexto);
+      }
+
+      var detallesStr = detalles.length ? " (" + detalles.join(" | ") + ")" : "";
+      var mensaje =
+        "Hola! Quisiera consultar por el " + info.tituloCompleto + detallesStr + ".\n" +
+        "Medio de pago seleccionado: " + opcionPago;
+
+      var url = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+      window.open(url, "_blank");
+    }
+  </script>
 </body>
 </html>
