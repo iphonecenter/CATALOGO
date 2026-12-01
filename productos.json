@@ -66,6 +66,17 @@
     "foto": "https://http2.mlstatic.com/D_NQ_NP_913349-MLA99434552514_112025-O.jpg"
   },
   {
+    "modelo": "IPHONE 13 PRO",
+    "capacidad": "128gb",
+    "bateria": 1,
+    "precioDolar": 470,
+    "precio": 804000,
+    "cuotas3": 368232,
+    "cuotas6": 209308,
+    "cuotas12": 137349.99999999997,
+    "foto": "https://http2.mlstatic.com/D_Q_NP_840657-CBT118994246120_112026-F.webp"
+  },
+  {
     "modelo": "IPHONE 13 PRO MAX",
     "capacidad": "128gb",
     "bateria": 0.76,
@@ -176,6 +187,17 @@
     "foto": "https://http2.mlstatic.com/D_NQ_NP_784557-MLA95493924244_102025-O.jpg"
   },
   {
+    "modelo": "IPHONE 15 PRO",
+    "capacidad": "128gb",
+    "bateria": 1,
+    "precioDolar": 630,
+    "precio": 1077000,
+    "cuotas3": 493266.00000000006,
+    "cuotas6": 280379,
+    "cuotas12": 183987.5,
+    "foto": "https://http2.mlstatic.com/D_Q_NP_933234-MLA95498909620_102025-F.webp"
+  },
+  {
     "modelo": "IPHONE 15 PRO MAX",
     "capacidad": "256gb",
     "bateria": 0.89,
@@ -273,6 +295,17 @@
     "cuotas6": 500881.3333333333,
     "cuotas12": 328683.3333333333,
     "foto": "https://http2.mlstatic.com/D_Q_NP_757550-MLA104127137078_012026-F.webp"
+  },
+  {
+    "modelo": "IPHONE 17 PRO",
+    "capacidad": "SELLADO",
+    "bateria": "",
+    "precioDolar": 1285,
+    "precio": 2197000,
+    "cuotas3": 1006226.0000000001,
+    "cuotas6": 571952.3333333334,
+    "cuotas12": 375320.8333333333,
+    "foto": "https://http2.mlstatic.com/D_Q_NP_964942-MLA104127286834_012026-F.webp"
   },
   {
     "modelo": "IPHONE 17 PRO MAX",
