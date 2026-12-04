@@ -4,21 +4,21 @@
     "capacidad": "64gb",
     "bateria": 0.75,
     "precioDolar": 160,
-    "precio": 276000,
-    "cuotas3": 126408.00000000001,
-    "cuotas6": 71852,
-    "cuotas12": 47150,
+    "precio": 271000,
+    "cuotas3": 124118.00000000001,
+    "cuotas6": 70550.33333333333,
+    "cuotas12": 46295.833333333336,
     "foto": "https://http2.mlstatic.com/D_Q_NP_880896-MLA96145678701_102025-F.webp"
   },
   {
     "modelo": "IPHONE 11",
     "capacidad": "64gb",
     "bateria": 0.82,
-    "precioDolar": 175,
-    "precio": 302000,
-    "cuotas3": 138316.00000000003,
-    "cuotas6": 78620.66666666667,
-    "cuotas12": 51591.666666666664,
+    "precioDolar": 180,
+    "precio": 305000,
+    "cuotas3": 139690.00000000003,
+    "cuotas6": 79401.66666666667,
+    "cuotas12": 52104.166666666664,
     "foto": "https://http2.mlstatic.com/D_Q_NP_880896-MLA96145678701_102025-F.webp"
   },
   {
@@ -26,10 +26,10 @@
     "capacidad": "256gb",
     "bateria": 0.89,
     "precioDolar": 235,
-    "precio": 405000,
-    "cuotas3": 185490,
-    "cuotas6": 105435,
-    "cuotas12": 69187.49999999999,
+    "precio": 398000,
+    "cuotas3": 182284,
+    "cuotas6": 103612.66666666667,
+    "cuotas12": 67991.66666666666,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_933957-MLA94080137183_102025-O.jpg"
   },
   {
@@ -37,10 +37,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 385,
-    "precio": 664000,
-    "cuotas3": 304112.00000000006,
-    "cuotas6": 172861.33333333334,
-    "cuotas12": 113433.33333333331,
+    "precio": 653000,
+    "cuotas3": 299074.00000000006,
+    "cuotas6": 169997.66666666666,
+    "cuotas12": 111554.16666666667,
     "foto": "https://http2.mlstatic.com/D_Q_NP_954361-MLA46088620319_052021-F.webp"
   },
   {
@@ -48,10 +48,10 @@
     "capacidad": "128gb",
     "bateria": 0.83,
     "precioDolar": 310,
-    "precio": 535000,
-    "cuotas3": 245030.00000000003,
-    "cuotas6": 139278.33333333334,
-    "cuotas12": 91395.83333333333,
+    "precio": 525000,
+    "cuotas3": 240450,
+    "cuotas6": 136675,
+    "cuotas12": 89687.5,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_787642-MLA95698363690_102025-O.jpg"
   },
   {
@@ -59,10 +59,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 325,
-    "precio": 561000,
-    "cuotas3": 256938.00000000003,
-    "cuotas6": 146047,
-    "cuotas12": 95837.5,
+    "precio": 551000,
+    "cuotas3": 252358.00000000003,
+    "cuotas6": 143443.66666666666,
+    "cuotas12": 94129.16666666667,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_913349-MLA99434552514_112025-O.jpg"
   },
   {
@@ -70,10 +70,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 465,
-    "precio": 802000,
-    "cuotas3": 367316,
-    "cuotas6": 208787.33333333334,
-    "cuotas12": 137008.3333333333,
+    "precio": 788000,
+    "cuotas3": 360904,
+    "cuotas6": 205142.66666666666,
+    "cuotas12": 134616.66666666666,
     "foto": "https://http2.mlstatic.com/D_Q_NP_840657-CBT118994246120_112026-F.webp"
   },
   {
@@ -81,10 +81,10 @@
     "capacidad": "128gb",
     "bateria": 0.76,
     "precioDolar": 460,
-    "precio": 794000,
-    "cuotas3": 363652,
-    "cuotas6": 206704.66666666666,
-    "cuotas12": 135641.66666666666,
+    "precio": 780000,
+    "cuotas3": 357240,
+    "cuotas6": 203060,
+    "cuotas12": 133249.99999999997,
     "foto": "https://http2.mlstatic.com/D_Q_NP_865602-MLA94367446475_102025-F.webp"
   },
   {
@@ -92,10 +92,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 490,
-    "precio": 845000,
-    "cuotas3": 387010,
-    "cuotas6": 219981.66666666666,
-    "cuotas12": 144354.16666666666,
+    "precio": 831000,
+    "cuotas3": 380598,
+    "cuotas6": 216337,
+    "cuotas12": 141962.49999999997,
     "foto": "https://http2.mlstatic.com/D_Q_NP_865602-MLA94367446475_102025-F.webp"
   },
   {
@@ -103,10 +103,10 @@
     "capacidad": "128gb",
     "bateria": 0.84,
     "precioDolar": 355,
-    "precio": 612000,
-    "cuotas3": 280296.00000000006,
-    "cuotas6": 159324,
-    "cuotas12": 104550,
+    "precio": 602000,
+    "cuotas3": 275716.00000000006,
+    "cuotas6": 156720.66666666666,
+    "cuotas12": 102841.66666666667,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_787642-MLA95698363690_102025-O.jpg"
   },
   {
@@ -114,10 +114,10 @@
     "capacidad": "128gb",
     "bateria": 0.94,
     "precioDolar": 375,
-    "precio": 647000,
-    "cuotas3": 296326.00000000006,
-    "cuotas6": 168435.66666666666,
-    "cuotas12": 110529.16666666667,
+    "precio": 636000,
+    "cuotas3": 291288.00000000006,
+    "cuotas6": 165572,
+    "cuotas12": 108650,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_676059-MLA116435340771_082026-F.webp"
   },
   {
@@ -125,10 +125,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 390,
-    "precio": 673000,
-    "cuotas3": 308234.00000000006,
-    "cuotas6": 175204.33333333334,
-    "cuotas12": 114970.83333333331,
+    "precio": 661000,
+    "cuotas3": 302738.00000000006,
+    "cuotas6": 172080.33333333334,
+    "cuotas12": 112920.83333333331,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_787642-MLA95698363690_102025-O.jpg"
   },
   {
@@ -136,10 +136,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 540,
-    "precio": 932000,
-    "cuotas3": 426856,
-    "cuotas6": 242630.66666666666,
-    "cuotas12": 159216.66666666666,
+    "precio": 915000,
+    "cuotas3": 419070,
+    "cuotas6": 238205,
+    "cuotas12": 156312.49999999997,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_612163-MLA95635471710_102025-O.jpg"
   },
   {
@@ -147,10 +147,10 @@
     "capacidad": "128gb",
     "bateria": 0.92,
     "precioDolar": 590,
-    "precio": 1018000,
-    "cuotas3": 466244,
-    "cuotas6": 265019.3333333333,
-    "cuotas12": 173908.3333333333,
+    "precio": 1000000,
+    "cuotas3": 458000,
+    "cuotas6": 260333.33333333334,
+    "cuotas12": 170833.3333333333,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_658971-MLA117083220891_092026-F.webp"
   },
   {
@@ -158,10 +158,10 @@
     "capacidad": "128gb",
     "bateria": 0.88,
     "precioDolar": 455,
-    "precio": 785000,
-    "cuotas3": 359530,
-    "cuotas6": 204361.66666666666,
-    "cuotas12": 134104.16666666666,
+    "precio": 771000,
+    "cuotas3": 353118,
+    "cuotas6": 200717,
+    "cuotas12": 131712.49999999997,
     "foto": "https://http2.mlstatic.com/D_Q_NP_643747-MLA96098710751_102025-F.webp"
   },
   {
@@ -169,10 +169,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 475,
-    "precio": 819000,
-    "cuotas3": 375102,
-    "cuotas6": 213213,
-    "cuotas12": 139912.49999999997,
+    "precio": 805000,
+    "cuotas3": 368690,
+    "cuotas6": 209568.33333333334,
+    "cuotas12": 137520.8333333333,
     "foto": "https://http2.mlstatic.com/D_Q_NP_901991-MLA96144091409_102025-F.webp"
   },
   {
@@ -180,10 +180,10 @@
     "capacidad": "SELLADO",
     "bateria": "",
     "precioDolar": 710,
-    "precio": 1225000,
-    "cuotas3": 561050.0000000001,
-    "cuotas6": 318908.3333333333,
-    "cuotas12": 209270.83333333334,
+    "precio": 1203000,
+    "cuotas3": 550974.0000000001,
+    "cuotas6": 313181,
+    "cuotas12": 205512.5,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_784557-MLA95493924244_102025-O.jpg"
   },
   {
@@ -191,10 +191,10 @@
     "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 635,
-    "precio": 1095000,
-    "cuotas3": 501510.00000000006,
-    "cuotas6": 285065,
-    "cuotas12": 187062.5,
+    "precio": 1076000,
+    "cuotas3": 492808.00000000006,
+    "cuotas6": 280118.6666666667,
+    "cuotas12": 183816.66666666666,
     "foto": "https://http2.mlstatic.com/D_Q_NP_933234-MLA95498909620_102025-F.webp"
   },
   {
@@ -202,10 +202,10 @@
     "capacidad": "256gb",
     "bateria": 0.89,
     "precioDolar": 715,
-    "precio": 1233000,
-    "cuotas3": 564714.0000000001,
-    "cuotas6": 320991,
-    "cuotas12": 210637.5,
+    "precio": 1212000,
+    "cuotas3": 555096.0000000001,
+    "cuotas6": 315524,
+    "cuotas12": 207050,
     "foto": "https://http2.mlstatic.com/D_Q_NP_818896-MLA93082494250_092025-F.webp"
   },
   {
@@ -213,10 +213,10 @@
     "capacidad": "128gb",
     "bateria": 0.89,
     "precioDolar": 600,
-    "precio": 1035000,
-    "cuotas3": 474030,
-    "cuotas6": 269445,
-    "cuotas12": 176812.5,
+    "precio": 1017000,
+    "cuotas3": 465786,
+    "cuotas6": 264759,
+    "cuotas12": 173737.49999999997,
     "foto": "https://http2.mlstatic.com/D_Q_NP_758703-MLA96075178973_102025-F.webp"
   },
   {
@@ -224,10 +224,10 @@
     "capacidad": "SELLADO",
     "bateria": "",
     "precioDolar": 835,
-    "precio": 1440000,
-    "cuotas3": 659520.0000000001,
-    "cuotas6": 374880,
-    "cuotas12": 245999.99999999997,
+    "precio": 1415000,
+    "cuotas3": 648070.0000000001,
+    "cuotas6": 368371.6666666667,
+    "cuotas12": 241729.16666666663,
     "foto": "https://http2.mlstatic.com/D_Q_NP_758703-MLA96075178973_102025-F.webp"
   },
   {
@@ -235,10 +235,10 @@
     "capacidad": "128gb",
     "bateria": 0.92,
     "precioDolar": 720,
-    "precio": 1242000,
-    "cuotas3": 568836.0000000001,
-    "cuotas6": 323334,
-    "cuotas12": 212175,
+    "precio": 1220000,
+    "cuotas3": 558760.0000000001,
+    "cuotas6": 317606.6666666667,
+    "cuotas12": 208416.66666666666,
     "foto": "https://http2.mlstatic.com/D_Q_NP_864108-MLA99979989417_112025-F.webp"
   },
   {
@@ -246,10 +246,10 @@
     "capacidad": "256gb",
     "bateria": 0.88,
     "precioDolar": 835,
-    "precio": 1440000,
-    "cuotas3": 659520.0000000001,
-    "cuotas6": 374880,
-    "cuotas12": 245999.99999999997,
+    "precio": 1415000,
+    "cuotas3": 648070.0000000001,
+    "cuotas6": 368371.6666666667,
+    "cuotas12": 241729.16666666663,
     "foto": "https://http2.mlstatic.com/D_Q_NP_655013-MLA99442466886_112025-F.webp"
   },
   {
@@ -257,10 +257,10 @@
     "capacidad": "256gb",
     "bateria": 0.97,
     "precioDolar": 845,
-    "precio": 1458000,
-    "cuotas3": 667764.0000000001,
-    "cuotas6": 379566,
-    "cuotas12": 249074.99999999997,
+    "precio": 1432000,
+    "cuotas3": 655856.0000000001,
+    "cuotas6": 372797.3333333333,
+    "cuotas12": 244633.33333333328,
     "foto": "https://http2.mlstatic.com/D_Q_NP_655013-MLA99442466886_112025-F.webp"
   },
   {
@@ -268,10 +268,10 @@
     "capacidad": "SELLADO",
     "bateria": "",
     "precioDolar": 1015,
-    "precio": 1751000,
-    "cuotas3": 801958,
-    "cuotas6": 455843.6666666667,
-    "cuotas12": 299129.1666666666,
+    "precio": 1720000,
+    "cuotas3": 787760,
+    "cuotas6": 447773.3333333333,
+    "cuotas12": 293833.3333333333,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_805686-MLA104669964949_012026-F.webp"
   },
   {
@@ -279,10 +279,10 @@
     "capacidad": "256gb",
     "bateria": 0.92,
     "precioDolar": 1090,
-    "precio": 1880000,
-    "cuotas3": 861040,
-    "cuotas6": 489426.6666666667,
-    "cuotas12": 321166.6666666666,
+    "precio": 1848000,
+    "cuotas3": 846384,
+    "cuotas6": 481096,
+    "cuotas12": 315699.99999999994,
     "foto": "https://http2.mlstatic.com/D_Q_NP_964942-MLA104127286834_012026-F.webp"
   },
   {
@@ -290,10 +290,10 @@
     "capacidad": "256gb",
     "bateria": 1,
     "precioDolar": 1120,
-    "precio": 1932000,
-    "cuotas3": 884856,
-    "cuotas6": 502964,
-    "cuotas12": 330049.99999999994,
+    "precio": 1898000,
+    "cuotas3": 869284,
+    "cuotas6": 494112.6666666667,
+    "cuotas12": 324241.6666666666,
     "foto": "https://http2.mlstatic.com/D_Q_NP_757550-MLA104127137078_012026-F.webp"
   },
   {
@@ -301,10 +301,10 @@
     "capacidad": "SELLADO",
     "bateria": "",
     "precioDolar": 1280,
-    "precio": 2208000,
-    "cuotas3": 1011264.0000000001,
-    "cuotas6": 574816,
-    "cuotas12": 377200,
+    "precio": 2170000,
+    "cuotas3": 993860.0000000001,
+    "cuotas6": 564923.3333333334,
+    "cuotas12": 370708.3333333333,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_608809-MLA91747026128_092025-F.webp"
   },
   {
@@ -312,10 +312,10 @@
     "capacidad": "SELLADO",
     "bateria": "",
     "precioDolar": 1335,
-    "precio": 2303000,
-    "cuotas3": 1054774.0000000002,
-    "cuotas6": 599547.6666666666,
-    "cuotas12": 393429.1666666667,
+    "precio": 2263000,
+    "cuotas3": 1036454.0000000001,
+    "cuotas6": 589134.3333333334,
+    "cuotas12": 386595.8333333333,
     "foto": "https://http2.mlstatic.com/D_Q_NP_919058-MLA104669489859_012026-F.webp"
   },
   {
@@ -323,10 +323,10 @@
     "capacidad": "SELLADO",
     "bateria": "",
     "precioDolar": 1390,
-    "precio": 2398000,
-    "cuotas3": 1098284.0000000002,
-    "cuotas6": 624279.3333333334,
-    "cuotas12": 409658.3333333333,
+    "precio": 2356000,
+    "cuotas3": 1079048.0000000002,
+    "cuotas6": 613345.3333333334,
+    "cuotas12": 402483.3333333333,
     "foto": "https://http2.mlstatic.com/D_Q_NP_869659-MLA118432909922_102026-F.webp"
   }
 ]
