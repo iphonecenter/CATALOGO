@@ -1,27 +1,5 @@
 [
   {
-    "modelo": "IPHONE 11",
-    "capacidad": "64gb",
-    "bateria": 0.75,
-    "precioDolar": 160,
-    "precio": 270000,
-    "cuotas3": 123660.00000000001,
-    "cuotas6": 70290,
-    "cuotas12": 46125,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_880896-MLA96145678701_102025-F.webp"
-  },
-  {
-    "modelo": "IPHONE 11",
-    "capacidad": "64gb",
-    "bateria": 0.82,
-    "precioDolar": 180,
-    "precio": 304000,
-    "cuotas3": 139232.00000000003,
-    "cuotas6": 79141.33333333333,
-    "cuotas12": 51933.333333333336,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_880896-MLA96145678701_102025-F.webp"
-  },
-  {
     "modelo": "IPHONE 11 PRO MAX",
     "capacidad": "256gb",
     "bateria": 0.89,
@@ -306,17 +284,6 @@
     "cuotas6": 563101,
     "cuotas12": 369512.5,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_608809-MLA91747026128_092025-F.webp"
-  },
-  {
-    "modelo": "IPHONE 17 PRO MAX",
-    "capacidad": "SELLADO",
-    "bateria": "",
-    "precioDolar": 1335,
-    "precio": 2256000,
-    "cuotas3": 1033248.0000000001,
-    "cuotas6": 587312,
-    "cuotas12": 385400,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_919058-MLA104669489859_012026-F.webp"
   },
   {
     "modelo": "IPHONE 18 PRO",
