@@ -1,16 +1,5 @@
 [
   {
-    "modelo": "IPHONE 11 PRO MAX",
-    "capacidad": "256gb",
-    "bateria": 0.89,
-    "precioDolar": 240,
-    "precio": 406000,
-    "cuotas3": 185948,
-    "cuotas6": 105695.33333333333,
-    "cuotas12": 69358.33333333333,
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_933957-MLA94080137183_102025-O.jpg"
-  },
-  {
     "modelo": "IPHONE 12 PRO MAX",
     "capacidad": "128gb",
     "bateria": 1,
@@ -198,17 +187,6 @@
     "foto": "https://http2.mlstatic.com/D_Q_NP_758703-MLA96075178973_102025-F.webp"
   },
   {
-    "modelo": "IPHONE 16 PRO",
-    "capacidad": "128gb",
-    "bateria": 0.92,
-    "precioDolar": 720,
-    "precio": 1217000,
-    "cuotas3": 557386.0000000001,
-    "cuotas6": 316825.6666666667,
-    "cuotas12": 207904.16666666666,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_864108-MLA99979989417_112025-F.webp"
-  },
-  {
     "modelo": "IPHONE 16 PRO MAX",
     "capacidad": "256gb",
     "bateria": 0.88,
@@ -262,16 +240,5 @@
     "cuotas6": 492811,
     "cuotas12": 323387.49999999994,
     "foto": "https://http2.mlstatic.com/D_Q_NP_757550-MLA104127137078_012026-F.webp"
-  },
-  {
-    "modelo": "IPHONE 18 PRO",
-    "capacidad": "SELLADO",
-    "bateria": "",
-    "precioDolar": 1390,
-    "precio": 2349000,
-    "cuotas3": 1075842.0000000002,
-    "cuotas6": 611523,
-    "cuotas12": 401287.5,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_869659-MLA118432909922_102026-F.webp"
   }
 ]
