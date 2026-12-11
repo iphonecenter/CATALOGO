@@ -167,23 +167,12 @@
   {
     "modelo": "IPHONE 16",
     "capacidad": "128gb",
-    "bateria": 0.89,
+    "bateria": 0.9,
     "precioDolar": 600,
     "precio": 1020000,
     "cuotas3": 467160,
     "cuotas6": 265540,
     "cuotas12": 174249.99999999997,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_758703-MLA96075178973_102025-F.webp"
-  },
-  {
-    "modelo": "IPHONE 16",
-    "capacidad": "SELLADO",
-    "bateria": "",
-    "precioDolar": 835,
-    "precio": 1420000,
-    "cuotas3": 650360.0000000001,
-    "cuotas6": 369673.3333333333,
-    "cuotas12": 242583.33333333328,
     "foto": "https://http2.mlstatic.com/D_Q_NP_758703-MLA96075178973_102025-F.webp"
   },
   {
