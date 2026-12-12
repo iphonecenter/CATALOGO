@@ -101,6 +101,17 @@
   {
     "modelo": "IPHONE 14 PRO",
     "capacidad": "128gb",
+    "bateria": 0.85,
+    "precioDolar": 500,
+    "precio": 855000,
+    "cuotas3": 391590,
+    "cuotas6": 222585,
+    "cuotas12": 146062.49999999997,
+    "foto": "https://http2.mlstatic.com/D_Q_NP_775048-MLA103740357906_012026-F.webp"
+  },
+  {
+    "modelo": "IPHONE 14 PRO",
+    "capacidad": "128gb",
     "bateria": 1,
     "precioDolar": 540,
     "precio": 923000,
@@ -250,6 +261,17 @@
     "cuotas3": 1088666.0000000002,
     "cuotas6": 618812.3333333334,
     "cuotas12": 406070.8333333333,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_869659-MLA118432909922_102026-F.webp"
+    "foto": "https://http2.mlstatic.com/D_Q_NP_688196-MLA117485751441_092026-F.webp"
+  },
+  {
+    "modelo": "IPHONE 18 PRO MAX",
+    "capacidad": "SELLADO",
+    "bateria": "",
+    "precioDolar": 1570,
+    "precio": 2685000,
+    "cuotas3": 1229730.0000000002,
+    "cuotas6": 698995,
+    "cuotas12": 458687.49999999994,
+    "foto": "https://cdn.billowshop.com/9ef84dda-32dd-4016-7da3-1c0a824fffb4/img/Producto/2938/IPHONE-18-PRO-max-black-6ab84920a25b0.webp"
   }
 ]
