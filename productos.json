@@ -179,11 +179,11 @@
     "modelo": "IPHONE 16",
     "capacidad": "128gb",
     "bateria": 0.9,
-    "precioDolar": 600,
-    "precio": 1026000,
-    "cuotas3": 469908,
-    "cuotas6": 267102,
-    "cuotas12": 175275,
+    "precioDolar": 640,
+    "precio": 1094000,
+    "cuotas3": 501052.00000000006,
+    "cuotas6": 284804.6666666667,
+    "cuotas12": 186891.66666666666,
     "foto": "https://http2.mlstatic.com/D_Q_NP_758703-MLA96075178973_102025-F.webp"
   },
   {
@@ -267,11 +267,11 @@
     "modelo": "IPHONE 18 PRO MAX",
     "capacidad": "SELLADO",
     "bateria": "",
-    "precioDolar": 1570,
-    "precio": 2685000,
-    "cuotas3": 1229730.0000000002,
-    "cuotas6": 698995,
-    "cuotas12": 458687.49999999994,
+    "precioDolar": 1580,
+    "precio": 2702000,
+    "cuotas3": 1237516.0000000002,
+    "cuotas6": 703420.6666666666,
+    "cuotas12": 461591.66666666657,
     "foto": "https://cdn.billowshop.com/9ef84dda-32dd-4016-7da3-1c0a824fffb4/img/Producto/2938/IPHONE-18-PRO-max-black-6ab84920a25b0.webp"
   }
 ]
