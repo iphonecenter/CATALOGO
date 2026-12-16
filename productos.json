@@ -242,6 +242,50 @@
     "foto": "https://http2.mlstatic.com/D_Q_NP_757550-MLA104127137078_012026-F.webp"
   },
   {
+    "modelo": "IPHONE 17 PRO",
+    "capacidad": "SELLADO",
+    "bateria": "",
+    "precioDolar": 1280,
+    "precio": 2214000,
+    "cuotas3": 1014012.0000000001,
+    "cuotas6": 576378,
+    "cuotas12": 378225,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_608809-MLA91747026128_092025-F.webp"
+  },
+  {
+    "modelo": "IPHONE 17 PRO MAX",
+    "capacidad": "256gb",
+    "bateria": 0.91,
+    "precioDolar": 1210,
+    "precio": 2093000,
+    "cuotas3": 958594,
+    "cuotas6": 544877.6666666666,
+    "cuotas12": 357554.1666666667,
+    "foto": "https://http2.mlstatic.com/D_Q_NP_919058-MLA104669489859_012026-F.webp"
+  },
+  {
+    "modelo": "IPHONE 17 PRO MAX",
+    "capacidad": "256gb",
+    "bateria": 1,
+    "precioDolar": 1270,
+    "precio": 2197000,
+    "cuotas3": 1006226.0000000001,
+    "cuotas6": 571952.3333333334,
+    "cuotas12": 375320.8333333333,
+    "foto": "https://http2.mlstatic.com/D_Q_NP_919058-MLA104669489859_012026-F.webp"
+  },
+  {
+    "modelo": "IPHONE 17 PRO MAX",
+    "capacidad": "SELLADO",
+    "bateria": "",
+    "precioDolar": 1335,
+    "precio": 2310000,
+    "cuotas3": 1057980.0000000002,
+    "cuotas6": 601370,
+    "cuotas12": 394625,
+    "foto": "https://http2.mlstatic.com/D_Q_NP_919058-MLA104669489859_012026-F.webp"
+  },
+  {
     "modelo": "IPHONE 18 PRO",
     "capacidad": "SELLADO",
     "bateria": "",
