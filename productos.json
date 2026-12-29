@@ -123,6 +123,17 @@
   {
     "modelo": "IPHONE 14 PRO MAX",
     "capacidad": "128gb",
+    "bateria": 0.78,
+    "precioDolar": 510,
+    "precio": 893000,
+    "cuotas3": 408994,
+    "cuotas6": 232477.66666666666,
+    "cuotas12": 152554.16666666666,
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_658971-MLA117083220891_092026-F.webp"
+  },
+  {
+    "modelo": "IPHONE 14 PRO MAX",
+    "capacidad": "128gb",
     "bateria": 0.92,
     "precioDolar": 570,
     "precio": 998000,
@@ -207,17 +218,6 @@
     "cuotas6": 453240.3333333333,
     "cuotas12": 297420.8333333333,
     "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_805686-MLA104669964949_012026-F.webp"
-  },
-  {
-    "modelo": "IPHONE 17 PRO",
-    "capacidad": "256gb",
-    "bateria": 0.92,
-    "precioDolar": 1090,
-    "precio": 1908000,
-    "cuotas3": 873864,
-    "cuotas6": 496716,
-    "cuotas12": 325949.99999999994,
-    "foto": "https://http2.mlstatic.com/D_Q_NP_964942-MLA104127286834_012026-F.webp"
   },
   {
     "modelo": "IPHONE 17 PRO",
